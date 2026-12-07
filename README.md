@@ -3,6 +3,8 @@
 Projektarbeit im Modul BNM572 Ausgewählte Nachhaltigkeitsthemen, Teilmodul CCF, WiSe 2026/27.
 Gegenstand ist die Treibhausgasbilanz (Scope 1, 2 und 3) eines fiktiven Hochschul-Lehrfalls nach GHG Protocol.
 
+Eine einfache Erklärung von Vorgehen und Rechnung steht in [ERKLAERUNG.md](ERKLAERUNG.md).
+
 ## Hinweise
 
 - Alle Organisationen, Belege und Lieferanten im `Studentenpaket/` sind Lehrfalldaten.
