@@ -64,30 +64,34 @@ LB und MB werden getrennt berichtet und nie addiert.
 - **Vermietete Fläche im Innovationshaus** erscheint in Scope 3 als vermietete Sachanlage (3.13).
 - **Angemieteter Standort Hafenstraße 21** zählt voll, weil die Hochschule ihn betreibt.
 - **Treibhauspotenziale** nach IPCC AR6 für eigene Umrechnungen. Fremde Faktoren, die noch AR5 nutzen, bleiben unverändert und sind als Einschränkung benannt (D-205).
+- **Scope-3-Kategorien 3.9 bis 3.12 und 3.14** sind nicht anwendbar (D-210).
+- **Market-based ohne Lieferantenfaktor**: Residualmix AIB 2024 (D-214).
 - **Brutto bleibt Brutto**: keine Verrechnung mit Kompensation oder Zertifikaten.
 
 Jede Entscheidung hat eine Kennung (D-Nummer) und ist im Obsidian-Vault unter `Obsidian/02_Entscheidungen/` begründet.
 
-## 6. Zwischenergebnis (Entwurf, Stand 07.12.2026)
+## 6. Zwischenergebnis (Entwurf, Rechenmodell v3, Stand 07.12.2026)
 
 | Bereich | LB (t CO₂e) | MB (t CO₂e) |
 |---|---|---|
-| Scope 1 | 15 | 15 |
-| Scope 2 | 679 | 1.201 |
-| Scope 3 | 728 | 728 |
-| **Gesamt** | **1.421** | **1.943** |
+| Scope 1 | 14,6 | 14,6 |
+| Scope 2 | 690,1 | 1.001,6 |
+| Scope 3 | 730,0 | 730,0 |
+| **Gesamt** | **1.434,7** | **1.746,3** |
 
-Größte Positionen (LB): Strom rund 518 t, Pendeln rund 196 t, Wärme rund 161 t, Beteiligungen rund 141 t, Dienstleistungen rund 118 t.
+Größte Positionen (LB): Strom rund 518 t, Pendeln rund 196 t, Wärme rund 172 t, Beteiligungen rund 141 t, Dienstleistungen rund 118 t.
 
-Kennzahlen: rund 4,4 t CO₂e je Beschäftigte (320) und 0,33 t CO₂e je Studierende (4.350).
+Kennzahlen (LB): rund 4,5 t CO₂e je Beschäftigte (320, nur Kernhochschule) und 0,33 t CO₂e je Studierende (4.350).
 
-Diese Zahlen sind **vorläufig**. Die Prüfung hat noch offene Befunde.
+Diese Zahlen sind **vorläufig**. Der MB-Wert hängt an D-216: Herkunftsnachweise für Ökostrom bei G-10 und B-01 werden anerkannt. Diese Lesart ist noch zu bestätigen.
 
 ## 7. Offene Punkte
 
-- **Beleg B-01**: Der Stromverbrauch ist zehnmal so hoch wie im Vorjahr. Vermutlich ein Kommafehler. Im Modell lässt sich der korrigierte Wert per Schalter einsetzen.
-- **Fehlende Daten**: Wärme Turmstraße 8, Wasser an einzelnen Standorten, Sonderabfälle der Forschungs-GmbH.
-- **Beteiligungen (3.15)**: Die Abgrenzung der Scopes bei W-01 ist noch zu klären.
+- **Herkunftsnachweise (D-216)**: Anerkennung im MB noch zu bestätigen.
+- **Beleg B-01**: Der Stromverbrauch ist zehnmal so hoch wie im Vorjahr. Im Basisfall bleibt der Belegwert (D-212). Der korrigierte Wert läuft als Sensitivität über einen Schalter im Modell.
+- **Fehlende Daten**: Wärme Turmstraße 8, Wasser an einzelnen Standorten, Sonderabfälle der Forschungs-GmbH, Exklusivfläche Innovationshaus (D-215).
+- **Beteiligungen (3.15)**: Die Abgrenzung der Scopes bei W-01 ist noch zu klären (Prüfbefund P-02).
+- **Prüfbefunde P-01 bis P-18** aus dem Prüfprotokoll sind abzuarbeiten (`Obsidian/10_Pruefung/`).
 - **Abgabetermin** ist noch offen (K-06).
 - Datenqualität, Sensitivität, Hotspots, Maßnahmen, Bericht und Präsentation folgen (AP 8 bis AP 11).
 
@@ -118,12 +122,12 @@ Jede Zahl lässt sich bis zum Beleg zurückverfolgen:
 | `00_Kontext_Aufgabenstellung_CCF.md` | Kontext, Methodik und Datenraum der Aufgabe |
 | `Studentenpaket/` | Aufgabenstellung v15 und 96 Belege, gegliedert nach Einheit |
 | `Datenerfassung CCF1.xlsx` | Excel-Vorlage zur Datenerfassung (Original) |
-| `Arbeit/00_*` | Projektplan, Rollen und offene Punkte, Anfragen an Dritte |
+| `Arbeit/00_*` | Projektplan, Rollen und offene Punkte, Anfragen an Dritte, Decision und Audit Log, Scope-3-Relevanzprüfung, Prüfhilfen, Restarbeiten |
 | `Arbeit/01_Boundary/` | Organisationsgrenze (AP 1) |
 | `Arbeit/02_Register/` | Beleg- und Aktivitätsregister (AP 2, AP 3) |
 | `Arbeit/03_Modell/` | Rechenmodell, Prüfprotokoll und externe Faktorquellen (UBA, DESNZ, AIB, IPCC, TREMOD, EPA, GHG Protocol) |
 | `Arbeit/03_Modell/Quellen/` | Emissionsfaktorregister (AP 5) und Übersicht externer Daten |
-| `Obsidian/` | Obsidian-Vault: Arbeitspakete, Entscheidungen (D), Annahmen (AN), Klärungspunkte (K), Einheiten, Faktoren (F), Quellen (Q), Rollen, Belege |
+| `Obsidian/` | Obsidian-Vault: Arbeitspakete, Entscheidungen (D), Annahmen (AN), Klärungspunkte (K), Einheiten, Faktoren (F), Quellen (Q), Rollen, Belege, Prüfbefunde (P) |
 | `Obsidian/_build/` | Skript `vault_build.py`, das den Vault aus den Registern erzeugt |
 | `.obsidian/` | Minimale Vault-Einstellungen |
 

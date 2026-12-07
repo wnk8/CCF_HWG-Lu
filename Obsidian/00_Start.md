@@ -17,12 +17,14 @@ Stand des Vaults: 07.12.2026. Quellen: [[Arbeit/02_Register/02_Beleg_Aktivitaets
 | Arbeitspakete | [[AP 00 Start und Klärung\|AP 0]] · [[AP 01 Organisationsgrenze\|AP 1]] · [[AP 02 Belegscreening\|AP 2]] · [[AP 03 Aktivitätsdatenregister\|AP 3]] · [[AP 04 Lücken, Hochrechnungen und Proxys\|AP 4]] · [[AP 05 Emissionsfaktorregister\|AP 5]] · [[AP 06 Rechenmodell\|AP 6]] · [[AP 07 Vier-Augen-Prüfung und Audit Trail\|AP 7]] · [[AP 08 Datenqualität und Unsicherheit\|AP 8]] · [[AP 09 Auswertung, Hotspots und Maßnahmen\|AP 9]] · [[AP 10 Projektbericht\|AP 10]] · [[AP 11 Präsentation\|AP 11]] |
 | Organisationsgrenze | [[Index Einheiten]] |
 | Belege | [[Belegindex]] · [[Belege.base]] |
-| Entscheidungen | [[Index Entscheidungen]] (35) |
-| Annahmen | [[Index Annahmen]] (31) |
-| Klärungspunkte | [[Index Klärungspunkte]] (45, davon offen 18) |
+| Entscheidungen | [[Index Entscheidungen]] (44) |
+| Annahmen | [[Index Annahmen]] (40) |
+| Klärungspunkte | [[Index Klärungspunkte]] (45, davon offen 16) |
 | Faktoren | [[Index Faktoren]] (81) · [[Faktorquellen]] |
 | Rollen | [[Index Rollen]] · [[Vier-Augen-Matrix]] |
-| Modell und Prüfung | [[Arbeit/03_Modell/03_CCF_Rechenmodell_v2_2026-12-07.xlsx\|Rechenmodell]] · [[Index Prüfbefunde]] (18) |
+| Modell und Prüfung | [[Arbeit/03_Modell/03_CCF_Rechenmodell_v3_2026-12-07.xlsx\|Rechenmodell]] · [[Index Prüfbefunde]] (18) · [[Rückverfolgungstest]] |
+| Log | [[Arbeit/00_Decision_Audit_Log_v1_2026-12-07.xlsx\|Decision und Audit Log]] · [[KI-Nutzung]] |
+| Scope 3 | [[Scope-3-Relevanz]] |
 | Dokumente | [[Arbeitsdokumente]] |
 | Abfragen | [[Belege.base]] · [[Register.base]] |
 
@@ -36,8 +38,8 @@ Stand des Vaults: 07.12.2026. Quellen: [[Arbeit/02_Register/02_Beleg_Aktivitaets
 | [[AP 03 Aktivitätsdatenregister]] | [[R3 Datenerhebung]] | 2 | KI-Entwurf, Vier-Augen-Prüfung offen | ja |
 | [[AP 04 Lücken, Hochrechnungen und Proxys]] | [[R3 Datenerhebung]] | 3 | in Arbeit |  |
 | [[AP 05 Emissionsfaktorregister]] | [[R4 Faktoren]] | 3 | Entwurf, GWP-Set festgelegt (D-205), Prüfung R6 offen |  |
-| [[AP 06 Rechenmodell]] | [[R5 Modell]] | 4 | Entwurf, Prüfbefunde offen | ja |
-| [[AP 07 Vier-Augen-Prüfung und Audit Trail]] | [[R6 Qualitätssicherung]] | 4 | Modellprüfung v1 erfolgt, Belegprüfung offen | ja |
+| [[AP 06 Rechenmodell]] | [[R5 Modell]] | 4 | Entwurf v3, Modellbefunde eingearbeitet | ja |
+| [[AP 07 Vier-Augen-Prüfung und Audit Trail]] | [[R6 Qualitätssicherung]] | 4 | Modellbefunde eingearbeitet, Personenprüfung offen | ja |
 | [[AP 08 Datenqualität und Unsicherheit]] | [[R6 Qualitätssicherung]] | 5 | offen |  |
 | [[AP 09 Auswertung, Hotspots und Maßnahmen]] | [[R7 Bericht und Präsentation]] | 5 | offen |  |
 | [[AP 10 Projektbericht]] | [[R7 Bericht und Präsentation]] | 6 | offen |  |
@@ -55,19 +57,17 @@ Stand des Vaults: 07.12.2026. Quellen: [[Arbeit/02_Register/02_Beleg_Aktivitaets
 | Aktivitätszeilen Status offen | 102 |
 | Aktivitätszeilen Status ausgeschlossen | 8 |
 
-## Offene Klärungspunkte (18)
+## Offene Klärungspunkte (16)
 
 - [[K-06]] Abgabetermin
 - [[K-08]] Innovationshaus: Nutzung der übrigen Exklusivflächen (2.240 m² minus 620 m² = 1.620 m²) und Art der Wärmeerzeu
 - [[K-10]] W-01 und W-09: Scope-Abdeckung und Methodik der Emissionsstatements nicht ausgewiesen
 - [[K-11]] E-01: Lease-Typ (Finance oder Operating) nicht ausgewiesen
 - [[K-12]] Turmstraße 8 und Hafenstraße 21: Wärme aus Vermieteranlage; Turmstraße 8 ohne eigenen Wärmemengenzähler
-- [[K-120]] Notstromaggregat: Eigentum Vermieter, Betrieb (Start/Stop) durch HWG. Scope 1 oder 3.8 hängt an AP 1.
 - [[K-201]] Lieferantenfaktoren Strom (Stromkennzeichnung 2024) fehlen; Lieferanten fiktiv
 - [[K-202]] Fernwärmefaktor ThermoRhein (AGFW FW 309-6) fehlt
 - [[K-203]] HKN-Nachweis für Ökostrom B-01, G-10 nur als Lieferantenaussage; Zulässigkeit nach Scope 2 Quality Criteria
 - [[K-204]] Erdgasrechnungen ohne Angabe Hs oder Hi; Annahme Brennwertbasis (entspricht K-113 im Register)
-- [[K-205]] GESCHLOSSEN durch D-205 (P1, 07.12.2026): IPCC AR6 GWP100 für eigene Umrechnungen (Kältemittel, Einzelgase)
 - [[K-206]] Flug mit oder ohne RF bzw. EWF
 - [[K-207]] EXIOBASE-Faktoren extrahieren (Download, pymrio) oder Alternative USEEIO
 - [[K-208]] ecoinvent-Lizenz

@@ -2,20 +2,20 @@
 typ: "arbeitspaket"
 ap: "7"
 titel: "Vier-Augen-Prüfung und Audit Trail"
-status: "Modellprüfung v1 erfolgt, Belegprüfung offen"
+status: "Modellbefunde eingearbeitet, Personenprüfung offen"
 rolle: "[[R6 Qualitätssicherung]]"
 phase: "4"
 kritischer_pfad: true
 tags:
   - "typ/arbeitspaket"
-  - "status/modellpruefung-v1-erfolgt"
+  - "status/modellbefunde-eingearbeitet"
   - "phase/4"
 ---
 # AP 7: Vier-Augen-Prüfung und Audit Trail
 
 | Feld | Inhalt |
 |---|---|
-| Status | Modellprüfung v1 erfolgt, Belegprüfung offen |
+| Status | Modellbefunde eingearbeitet, Personenprüfung offen |
 | Rolle | [[R6 Qualitätssicherung]] |
 | Phase | 4 |
 | Artefakt | A5 |
@@ -33,7 +33,7 @@ tags:
 
 ## Verknüpfte Notizen
 
-[[Vier-Augen-Matrix]] · [[Belegindex]] · [[Index Prüfbefunde]]
+[[Vier-Augen-Matrix]] · [[Belegindex]] · [[Index Prüfbefunde]] · [[Rückverfolgungstest]]
 
 ## Dokumente
 

@@ -52,8 +52,8 @@ AP_STATUS = {
     3: "KI-Entwurf, Vier-Augen-Prüfung offen",
     4: "in Arbeit",
     5: "Entwurf, GWP-Set festgelegt (D-205), Prüfung R6 offen",
-    6: "Entwurf, Prüfbefunde offen",
-    7: "Modellprüfung v1 erfolgt, Belegprüfung offen",
+    6: "Entwurf v3, Modellbefunde eingearbeitet",
+    7: "Modellbefunde eingearbeitet, Personenprüfung offen",
     8: "offen",
     9: "offen",
     10: "offen",
@@ -195,7 +195,7 @@ def stand_hinweis(quelle: Path | None) -> str:
 
 def status_klasse(s: str) -> str:
     t = (s or "").lower()
-    if t.startswith(("geschlossen", "gelöst")):
+    if t.startswith(("geschlossen", "gelöst", "erledigt", "eingearbeitet", "behoben", "korrigiert", "umgesetzt")):
         return "geschlossen"
     if t.startswith("entfällt"):
         return "entfaellt"
@@ -266,6 +266,10 @@ SRC = {
     "extern": latest("00_Externe_Daten_v*.docx"),
     "modell": latest("03_CCF_Rechenmodell_v*.xlsx"),
     "pruefung": latest("03_Pruefprotokoll_Rechenmodell_v*.docx"),
+    "log": latest("00_Decision_Audit_Log_v*.xlsx"),
+    "scope3": latest("00_Scope3_Relevanz_v*.docx"),
+    "pruefhilfen": latest("00_Pruefhilfen_Schritt1_v*.docx"),
+    "restarbeiten": latest("00_Restarbeiten_v15_v*.docx"),
 }
 for k in ("register", "boundary"):
     if SRC[k] is None:
@@ -369,6 +373,42 @@ for r in F_OFFEN:
     KP[i] = dict(id=i, punkt=fmt(r.get("Punkt")), bewertung="", vorgehen=fmt(r.get("Klärung durch")),
                  rolle="R4", status="offen", belege=fmt(r.get("Betroffene F-IDs")), ersatz="",
                  quelle=SRC["faktoren"], ap=5, stand_ap1="")
+
+# Konsolidiertes Decision und Audit Log ist maßgeblich, sofern vorhanden
+LOG_KI: list[dict] = []
+P_STATUS: dict[str, str] = {}
+LOG_RT: list[dict] = []
+if SRC["log"]:
+    wb_l = openpyxl.load_workbook(SRC["log"], data_only=True, read_only=True)
+    for r in sheet_rows(wb_l, "Decision Log", "ID"):
+        i = fmt(r.get("ID"))
+        if not re.fullmatch(r"(D|AN)-\d{3}", i):
+            continue
+        n = int(i.split("-")[1])
+        coll = DEC if i.startswith("D-") else ANN
+        old = coll.get(i, {})
+        coll[i] = dict(id=i, typ=fmt(r.get("Typ")), gegenstand=fmt(r.get("Gegenstand")),
+                       begruendung=fmt(r.get("Begründung")), betroffen=fmt(r.get("Betroffene IDs")),
+                       wirkung=fmt(r.get("Ergebniswirkung")), verantwortlich=fmt(r.get("Verantwortlich")),
+                       pruefer=fmt(r.get("Prüfer")), status=fmt(r.get("Status")), quelle=SRC["log"],
+                       datum=fmt(r.get("Datum")), herkunft=fmt(r.get("Quelle (Datei)")), v15=fmt(r.get("v15-Punkt")),
+                       ap=old.get("ap", 4 if i.startswith("AN-") else (1 if n < 100 else 2 if n < 200 else 0)))
+    for r in sheet_rows(wb_l, "Offene Punkte", "ID"):
+        i = fmt(r.get("ID"))
+        if re.fullmatch(r"P-\d{2}", i):
+            P_STATUS[i] = fmt(r.get("Status"))
+            continue
+        if not re.fullmatch(r"K-\d{2,3}", i):
+            continue
+        n = int(i.split("-")[1])
+        o = KP.get(i) or dict(id=i, punkt=fmt(r.get("Punkt")), bewertung="", vorgehen="", rolle=fmt(r.get("Rolle")),
+                              belege="", ersatz="", quelle=SRC["log"], stand_ap1="",
+                              ap=0 if n <= 7 else 1 if n < 100 else 3 if n < 200 else 5)
+        o["status"] = fmt(r.get("Status")) or o.get("status", "")
+        KP[i] = o
+    LOG_KI = sheet_rows(wb_l, "KI-Nutzung", "ID")
+    LOG_RT = [r for r in sheet_rows(wb_l, "Rückverfolgungstest", "Nr.") if re.fullmatch(r"\d+", fmt(r.get("Nr.")))]
+S3_REL = docx_table(SRC["scope3"], "Kat.")
 
 FAKTOREN = {fmt(r["F-ID"]): r for r in FAKT if fmt(r.get("F-ID")).startswith("F-")}
 QUELL = {fmt(r["Q-ID"]): r for r in QUELLEN if fmt(r.get("Q-ID")).startswith("Q-")}
@@ -479,7 +519,7 @@ APS = [
          schritte=["Zweitprüfer vergleicht jede Zeile mit dem PDF", "Status setzen, Abweichungen klären",
                    "Rückverfolgungstest: drei Ergebniswerte bis Beleg, Faktor und Annahme zurückverfolgen"],
          output="Prüfprotokoll, vollständiges Decision Log", abnahme="100 % der Zeilen geprüft oder ausgeschlossen",
-         rel=["Vier-Augen-Matrix", "Belegindex", "Index Prüfbefunde"], docs=[SRC["register"], SRC["pruefung"]]),
+         rel=["Vier-Augen-Matrix", "Belegindex", "Index Prüfbefunde", "Rückverfolgungstest"], docs=[SRC["register"], SRC["pruefung"]]),
     dict(nr=8, titel="Datenqualität und Unsicherheit", rolle="R6", phase=5,
          ziel="Qualität je Position sichtbar, Unsicherheit des Ergebnisses beschrieben",
          input="Rechenmodell, Pedigree-Matrix (Folie 59)",
@@ -573,7 +613,8 @@ def gen_register_obj(kind: str, coll: dict) -> None:
             rows = [["Typ", cell(o["typ"])], ["Datum", cell(o["datum"])], ["Gegenstand", cell(o["gegenstand"])],
                     ["Begründung", cell(o["begruendung"])], ["Betroffene IDs", cell(o["betroffen"])],
                     ["Ergebniswirkung", cell(o["wirkung"])], ["Verantwortlich", cell(o["verantwortlich"])],
-                    ["Prüfer", cell(o["pruefer"])], ["Status", cell(o["status"])]]
+                    ["Prüfer", cell(o["pruefer"])], ["Status", cell(o["status"])],
+                    ["Herkunft", cell(o.get("herkunft", ""))], ["v15-Punkt", cell(o.get("v15", ""))]]
             tags = [f"typ/{'entscheidung' if kind == 'D' else 'annahme'}", f"status/{st}",
                     f"art/{slug(o['typ'].split(' ')[0])}"]
         rows = [r for r in rows if r[1]]
@@ -850,21 +891,46 @@ def gen_pruefung() -> None:
         befund = r.get("Befund", "")
         rows = [[k, cell(r.get(k, ""))] for k in ("Schwere", "Bereich", "Befund", "Bezug", "Ergebniswirkung", "Korrekturvorschlag")
                 if r.get(k)]
+        st = P_STATUS.get(i, "offen")
+        rows.append(["Status (Decision und Audit Log)", cell(st)])
         schwere = r.get("Schwere", "")
         write_note(f"10_Pruefung/{i}.md",
                    dict(id=i, typ="pruefbefund", titel=oneline(befund, 80), aliases=[f"{i} {oneline(befund, 60)}"],
-                        schwere=schwere, bereich=r.get("Bereich", ""), status="offen",
+                        schwere=schwere, bereich=r.get("Bereich", ""), status=st,
                         ap="[[AP 07 Vier-Augen-Prüfung und Audit Trail]]",
-                        tags=["typ/pruefbefund", f"schwere/{slug(schwere)}"]),
+                        tags=["typ/pruefbefund", f"schwere/{slug(schwere)}", f"status/{status_klasse(st)}"]),
                    f"# {i} {oneline(befund, 80)}\n\n" + stand_hinweis(SRC["pruefung"]) + "\n" + table(["Feld", "Inhalt"], rows)
                    + "\n\nArbeitspakete: [[AP 06 Rechenmodell]] · [[AP 07 Vier-Augen-Prüfung und Audit Trail]]")
-        idx.append([f"[[{i}]]", cell(schwere), cell(r.get("Bereich")), cell(oneline(befund, 120)), cell(r.get("Bezug"))])
+        idx.append([f"[[{i}]]", cell(schwere), cell(r.get("Bereich")), cell(oneline(befund, 120)), cell(r.get("Bezug")), cell(st)])
     cnt = Counter(r.get("Schwere", "") for r in P_BEF)
     write_note("10_Pruefung/Index Prüfbefunde.md", dict(typ="index", tags=["typ/index", "typ/pruefbefund"]),
                "# Index Prüfbefunde Rechenmodell\n\n" + stand_hinweis(SRC["pruefung"]) +
                f"\nRechenmodell: {flink(SRC['modell'])}\n\nBefunde: " + ", ".join(f"{v} {k}" for k, v in cnt.most_common()) + "\n\n"
-               + table(["Nr.", "Schwere", "Bereich", "Befund", "Bezug"], idx)
+               + table(["Nr.", "Schwere", "Bereich", "Befund", "Bezug", "Status"], idx)
                + "\n\nDer Erledigungsstand wird unter der Zeile AUTO ENDE der jeweiligen Notiz festgehalten.")
+
+
+def gen_log_extras() -> None:
+    if S3_REL:
+        rows = [[cell(r.get("Kat.")), cell(r.get("Bezeichnung")), cell(r.get("Belege im Datenraum")),
+                 cell(r.get("Entscheidung")), cell(r.get("Methode")), cell(r.get("IDs"))] for r in S3_REL]
+        write_note("09_Dokumente/Scope-3-Relevanz.md", dict(typ="index", tags=["typ/index", "scope/3"]),
+                   "# Scope-3-Relevanz (15 Kategorien)\n\n" + stand_hinweis(SRC["scope3"]) +
+                   "\nEmissionswerte stehen im Rechenmodell (G5).\n\n" +
+                   table(["Kat.", "Bezeichnung", "Belege", "Entscheidung", "Methode", "IDs"], rows))
+    if LOG_KI:
+        rows = [[cell(r.get("ID")), cell(r.get("Werkzeug")), cell(r.get("Zweck")), cell(r.get("Art der Prüfung")),
+                 cell(r.get("Status"))] for r in LOG_KI]
+        write_note("02_Entscheidungen/KI-Nutzung.md", dict(typ="index", tags=["typ/index", "art/ki"]),
+                   "# KI-Nutzung (G9)\n\n" + stand_hinweis(SRC["log"]) + "\n" +
+                   table(["ID", "Werkzeug", "Zweck", "Prüfung", "Status"], rows))
+    if LOG_RT:
+        rows = [[cell(r.get("Nr.")), cell(r.get("Zeile Berechnung")), cell(r.get("Beleg und Stelle")),
+                 cell(r.get("F-ID und Quelle")), cell(r.get("Annahmen")), cell(r.get("Prüfer (R6)")),
+                 cell(r.get("Ergebnis"))] for r in LOG_RT]
+        write_note("10_Pruefung/Rückverfolgungstest.md", dict(typ="index", tags=["typ/index", "typ/pruefbefund"]),
+                   "# Rückverfolgungstest (AP 7, C10)\n\n" + stand_hinweis(SRC["log"]) + "\n" +
+                   table(["Nr.", "Zeile", "Beleg und Stelle", "Faktor", "Annahmen", "Prüfer", "Ergebnis"], rows))
 
 
 def gen_dokumente() -> None:
@@ -872,7 +938,9 @@ def gen_dokumente() -> None:
     labels = {"plan": "Projektplan", "rollen": "Rollen und offene Punkte", "anfragen": "Anfragen an Dritte",
               "boundary": "Boundary (A1)", "register": "Beleg- und Aktivitätsregister (A2)",
               "faktoren": "Faktorregister (A3)", "extern": "Externe Daten",
-              "modell": "Rechenmodell (A4)", "pruefung": "Prüfprotokoll Rechenmodell (A5)"}
+              "modell": "Rechenmodell (A4)", "pruefung": "Prüfprotokoll Rechenmodell (A5)",
+              "log": "Decision und Audit Log (maßgeblich für D, AN, K)", "scope3": "Scope-3-Relevanzprüfung",
+              "pruefhilfen": "Prüfhilfen Schritt 1", "restarbeiten": "Restarbeiten nach v15"}
     lines += [table(["Dokument", "Datei"], [[labels[k], flink(v, v.name, True) if v else "nicht vorhanden"]
                                             for k, v in SRC.items()])]
     lines += ["", "## Vorgaben", "",
@@ -949,7 +1017,10 @@ def gen_start() -> None:
                 ["Klärungspunkte", f"[[Index Klärungspunkte]] ({len(KP)}, davon offen {len(offen)})"],
                 ["Faktoren", f"[[Index Faktoren]] ({len(FAKTOREN)}) · [[Faktorquellen]]"],
                 ["Rollen", "[[Index Rollen]] · [[Vier-Augen-Matrix]]"],
-                ["Modell und Prüfung", f"{flink(SRC['modell'], 'Rechenmodell', True)} · [[Index Prüfbefunde]] ({len(P_BEF)})"],
+                ["Modell und Prüfung", f"{flink(SRC['modell'], 'Rechenmodell', True)} · [[Index Prüfbefunde]] ({len(P_BEF)})"
+                 + (" · [[Rückverfolgungstest]]" if LOG_RT else "")],
+                ["Log", f"{flink(SRC['log'], 'Decision und Audit Log', True)} · [[KI-Nutzung]]" if SRC["log"] else "nicht vorhanden"],
+                ["Scope 3", "[[Scope-3-Relevanz]]" if S3_REL else "nicht vorhanden"],
                 ["Dokumente", "[[Arbeitsdokumente]]"],
                 ["Abfragen", "[[Belege.base]] · [[Register.base]]"]]),
             "", "## Arbeitspakete", "", table(["AP", "Rolle", "Phase", "Status", "Kritischer Pfad"], ap_rows),
@@ -1011,7 +1082,8 @@ def gen_obsidian_config() -> None:
 def main() -> None:
     VAULT.mkdir(exist_ok=True)
     KNOWN.update({"Belegindex", "Index Einheiten", "Index Faktoren", "Faktorquellen", "Index Annahmen",
-                  "Vier-Augen-Matrix", "00_Abgabecheckliste", "Index Prüfbefunde"})
+                  "Vier-Augen-Matrix", "00_Abgabecheckliste", "Index Prüfbefunde",
+                  "Scope-3-Relevanz", "KI-Nutzung", "Rückverfolgungstest"})
     gen_obsidian_config()
     gen_regeln()
     gen_aps()
@@ -1024,6 +1096,7 @@ def main() -> None:
     gen_rollen()
     gen_belege()
     gen_pruefung()
+    gen_log_extras()
     gen_dokumente()
     gen_vorlagen()
     gen_start()

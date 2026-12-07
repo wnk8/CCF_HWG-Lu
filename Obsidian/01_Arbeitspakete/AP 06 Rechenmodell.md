@@ -2,20 +2,20 @@
 typ: "arbeitspaket"
 ap: "6"
 titel: "Rechenmodell"
-status: "Entwurf, Prüfbefunde offen"
+status: "Entwurf v3, Modellbefunde eingearbeitet"
 rolle: "[[R5 Modell]]"
 phase: "4"
 kritischer_pfad: true
 tags:
   - "typ/arbeitspaket"
-  - "status/entwurf"
+  - "status/entwurf-v3"
   - "phase/4"
 ---
 # AP 6: Rechenmodell
 
 | Feld | Inhalt |
 |---|---|
-| Status | Entwurf, Prüfbefunde offen |
+| Status | Entwurf v3, Modellbefunde eingearbeitet |
 | Rolle | [[R5 Modell]] |
 | Phase | 4 |
 | Artefakt | A4 |
@@ -44,7 +44,7 @@ $$E_{\text{gesamt, LB}} = E_{S1} + E_{S2,\text{LB}} + E_{S3}, \qquad E_{\text{ge
 
 ## Dokumente
 
-- [[Arbeit/03_Modell/03_CCF_Rechenmodell_v2_2026-12-07.xlsx]]
+- [[Arbeit/03_Modell/03_CCF_Rechenmodell_v3_2026-12-07.xlsx]]
 - [[Arbeit/03_Modell/03_Pruefprotokoll_Rechenmodell_v1_2026-12-07.docx]]
 - [[Datenerfassung CCF1.xlsx]]
 
