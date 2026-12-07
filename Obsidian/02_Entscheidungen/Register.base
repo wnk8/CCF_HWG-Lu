@@ -1,0 +1,28 @@
+filters:
+  or:
+    - file.inFolder("Obsidian/02_Entscheidungen")
+    - file.inFolder("Obsidian/03_Annahmen")
+    - file.inFolder("Obsidian/04_Klaerungspunkte")
+views:
+  - type: table
+    name: Alle
+    filters:
+      and:
+        - 'typ != "index"'
+    order:
+      - file.name
+      - typ
+      - titel
+      - status
+      - ap
+  - type: table
+    name: Klärungspunkte offen
+    filters:
+      and:
+        - 'typ == "klaerungspunkt"'
+        - 'file.hasTag("status/offen")'
+    order:
+      - file.name
+      - titel
+      - status
+      - ap

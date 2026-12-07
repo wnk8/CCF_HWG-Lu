@@ -1,0 +1,7 @@
+.DS_Store
+~$*
+.obsidian/workspace*.json
+.obsidian/graph.json
+.obsidian/appearance.json
+Arbeit/99_Archiv/
+__pycache__/

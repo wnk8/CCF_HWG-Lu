@@ -1,0 +1,114 @@
+filters:
+  and:
+    - file.inFolder("Obsidian/08_Belege/Belege")
+properties:
+  titel:
+    displayName: Titel
+  einheit:
+    displayName: Einheit
+  entscheidung:
+    displayName: Entscheidung
+  scope:
+    displayName: Scope/Kategorie
+  bearbeiter:
+    displayName: Bearbeiter
+  pruefer:
+    displayName: Prüfer
+  status:
+    displayName: Status
+views:
+  - type: table
+    name: Alle Belege
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: Ausschlüsse
+    filters:
+      and:
+        - 'entscheidung.contains("ausschließen")'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: Unter Vorbehalt
+    filters:
+      and:
+        - 'entscheidung.contains("Vorbehalt")'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: Prüfung offen
+    filters:
+      and:
+        - 'status == "offen"'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: D1 (B, C, D, E)
+    filters:
+      and:
+        - 'datengruppe == "D1"'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: D2 (G)
+    filters:
+      and:
+        - 'datengruppe == "D2"'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status
+  - type: table
+    name: D3 (H, W)
+    filters:
+      and:
+        - 'datengruppe == "D3"'
+    order:
+      - file.name
+      - titel
+      - einheit
+      - entscheidung
+      - scope
+      - bearbeiter
+      - pruefer
+      - status

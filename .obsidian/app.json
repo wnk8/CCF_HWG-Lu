@@ -1,0 +1,10 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Obsidian",
+  "attachmentFolderPath": "Obsidian/_Anhaenge",
+  "showUnsupportedFiles": true,
+  "useMarkdownLinks": false,
+  "userIgnoreFilters": [
+    "Arbeit/99_Archiv/"
+  ]
+}
