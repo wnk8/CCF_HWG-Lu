@@ -59,7 +59,7 @@ LB und MB werden getrennt berichtet und nie addiert.
 - **Treibhauspotenziale** nach IPCC AR6 für eigene Umrechnungen. Fremde Faktoren, die noch AR5 nutzen, bleiben unverändert und sind als Einschränkung benannt (D-205).
 - **Brutto bleibt Brutto**: keine Verrechnung mit Kompensation oder Zertifikaten.
 
-Jede Entscheidung hat eine Kennung (D-…) und ist im Obsidian-Vault unter `Obsidian/02_Entscheidungen/` begründet.
+Jede Entscheidung hat eine Kennung (D-Nummer) und ist im Obsidian-Vault unter `Obsidian/02_Entscheidungen/` begründet.
 
 ## 6. Zwischenergebnis (Entwurf, Stand 07.12.2026)
 
@@ -91,7 +91,7 @@ Jede Zahl lässt sich bis zum Beleg zurückverfolgen:
 1. Im Rechenmodell (Blatt "Berechnung") die Zeile mit der Aktivitäts-ID suchen, zum Beispiel A-2-004.
 2. Dort stehen Beleg-ID (zum Beispiel G-06) und Faktor-ID (zum Beispiel F-001).
 3. Den Beleg im `Studentenpaket/` öffnen, den Faktor im Faktorregister nachschlagen.
-4. Wurde geschätzt, steht dort eine Annahme-ID (AN-…) mit Begründung.
+4. Wurde geschätzt, steht dort eine Annahme-ID (AN-Nummer) mit Begründung.
 
 ## 9. Abkürzungen
 
